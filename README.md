@@ -4,6 +4,10 @@
 **pomcho555/pomcho555** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
 -->
 
+[![Portfolio](https://img.shields.io/badge/Portfolio-Depth_Log-071019?style=for-the-badge&logo=githubpages&logoColor=5ce4d0)](https://pomcho555.github.io/)
+
+SRE for AI/ML infrastructure (GPU platforms, distributed training, observability) -> **[pomcho555.github.io](https://pomcho555.github.io/)**
+
 ## Featured Skills
 
 <!-- https://github.com/tandpfun/skill-icons#readme -->
@@ -20,30 +24,3 @@
 <a href="https://www.kaggle.com/pompom555">
   <img src="./kaggle-plates/Competitions/white.svg" alt="KaggleCompetitionsPlate" />
 </a>
-
-### GitHub Stats
-
-<!-- Generated daily by .github/workflows/github-profile-summary-cards.yml -->
-<table>
-  <tr>
-    <td colspan="2" align="center">
-      <img src="./profile-summary-card-output/github/0-profile-details.svg" alt="GitHub Profile Details" />
-    </td>
-  </tr>
-  <tr>
-    <td>
-      <img src="./profile-summary-card-output/github/3-stats.svg" alt="GitHub Stats" />
-    </td>
-    <td>
-      <img src="./profile-summary-card-output/github/1-repos-per-language.svg" alt="Repos per Language" />
-    </td>
-  </tr>
-  <tr>
-    <td>
-      <img src="./profile-summary-card-output/github/2-most-commit-language.svg" alt="Most Commit Language" />
-    </td>
-    <td>
-      <img src="./profile-summary-card-output/github/4-productive-time.svg" alt="Productive Time" />
-    </td>
-  </tr>
-</table>
