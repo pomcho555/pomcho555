@@ -3,15 +3,19 @@ name: Kaggle Badges
 on:
   push:
     branches:
-      - main
+      - master
+    paths:
+      - ".github/workflows/kaggle-badges.yml"
   schedule:
-    # You can change the cron expression to suit your needs
-    - cron: "11 11 1 * *" # 11:11 AM on the 1st of every month
+    # Weekly at 03:11 JST (18:11 UTC Sunday)
+    - cron: "11 18 * * 0"
   workflow_dispatch:
 
 jobs:
   create-badges:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout repository
@@ -23,19 +27,22 @@ jobs:
           node-version: "20"
 
       - name: Install Puppeteer browser
-        run: npx puppeteer browsers install chrome@126.0.6478.63
+        run: npx puppeteer browsers install chrome@131.0.6778.85
 
       - name: Use Kaggle Badges Action
-        uses: spider-man-tm/kaggle-badges@v1.2.2
+        uses: takayoshi-makabe/kaggle-badges@v1.4.0
         with:
           user_name: pompom555
-          # example of using GitHub Secrets
-          # user_name: ${{ secrets.KAGGLE_USERNAME }}
 
       - name: Commit and Push SVG files
         run: |
-          git config --local user.email "action@github.com"
-          git config --local user.name "GitHub Action"
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
           git add ./kaggle-badges/* ./kaggle-plates/*
-          git commit -m "Add generated SVG files" || echo "No changes to commit"
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+          git commit -m "chore: update Kaggle badges"
+          git pull --rebase origin master
           git push
